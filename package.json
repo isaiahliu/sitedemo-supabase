@@ -1,0 +1,22 @@
+{
+  "name": "sitedemo-backend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Sitedemo 采购单演示后端：Supabase（Postgres + Auth + PostgREST + RLS）",
+  "type": "module",
+  "scripts": {
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:push": "supabase db push",
+    "db:diff": "supabase db diff -f",
+    "db:lint": "supabase db lint --level warning",
+    "test:db": "node tests/db.test.mjs",
+    "gen:types": "supabase gen types typescript --local --schema public > types/database.ts",
+    "gen:types:web": "npm run gen:types && node scripts/sync-types.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "supabase": "^3.5.0"
+  }
+}

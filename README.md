@@ -13,7 +13,8 @@ sitedemo-supabase/
 │  │  ├─ 20261208120000_init_schema.sql             # 枚举 / 表 / 约束 / 业务触发器
 │  │  ├─ 20261208120100_auth_and_rls.sql            # 资料镜像触发器、RLS 策略、GRANT
 │  │  └─ 20261208120200_purchase_order_rpc.sql      # save_purchase_order / 统计 RPC
-│  └─ seed.sql                                      # 仅本地：演示账号 + 示例采购单
+│  ├─ seed.sql                                      # 仅本地：演示账号 + 示例采购单
+│  └─ demo_data.sql                                 # 云端用：给已有账号灌 4 张示例采购单
 ├─ scripts/sync-types.mjs                           # 生成的类型同步给前端
 └─ package.json                                     # db:* / gen:types 脚本
 ```

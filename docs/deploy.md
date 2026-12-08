@@ -101,6 +101,26 @@ Dashboard → **Authentication**：
 update public.profiles set role = 'manager' where email = 'you@example.com';
 ```
 
+## 4.5 演示账号与示例数据（生产）
+
+`seed.sql` 只在本地 `supabase db reset` 时执行，`db push` **不会**把 seed 带到云端——
+所以刚部署的项目里没有 `demo@sitedemo.dev`，也没有示例采购单。这是有意的：生产库不该预置弱口令账号。
+
+需要演示数据时，两步：
+
+1. **Dashboard → Authentication → Users → Add user**
+   * Email：`demo@sitedemo.dev`（或任意）
+   * Password：自己定，建议 12 位以上
+   * 勾选 **Auto Confirm User**（跳过邮箱确认，也就绕开了 Site URL 那个坑）
+2. 打开 `supabase/demo_data.sql`，确认顶部 `v_email` 指向该账号，整段贴进 **SQL Editor** 执行。
+
+执行结果是 4 张不同状态的采购单（draft / submitted / approved / received），
+金额与行数由触发器算好。脚本是幂等的：该账号已有单据会跳过；账号不存在会报错提示先建用户。
+
+> 这是**公开站点上的公共演示账号**，任何拿到地址的人都能登录甚至建单。
+> 不想被乱写就定期轮换密码，或把演示账号租的角色限制成只读（RLS 里按 `profiles.role` 加一条策略）。
+> 只想自己用，可以直接在前端注册一个账号，然后手工建单——不需要这个脚本。
+
 ## 5. 取凭据，填进前端
 
 Dashboard → **Project Settings → API**：

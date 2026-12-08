@@ -1,4 +1,4 @@
-# sitedemo · 后端（Supabase）
+# sitedemo-supabase · 后端（Supabase）
 
 采购单演示项目的服务端，完全构建在 Supabase 之上：**Postgres + Auth + PostgREST + RLS**。
 没有自建 API 层——前端用 `@supabase/supabase-js` 直连 PostgREST，权限由数据库的行级安全（RLS）判定。
@@ -6,7 +6,7 @@
 ## 目录
 
 ```
-sitedemo/
+sitedemo-supabase/
 ├─ supabase/
 │  ├─ config.jsonc                                  # 本地栈配置（端口、Auth 回调、seed）
 │  ├─ migrations/
@@ -105,7 +105,7 @@ npm run gen:types:web
 | `npm run db:reset` | 重建本地库并跑 migrations + seed |
 | `npm run db:diff -- my_change` | 生成增量迁移 |
 | `npm run db:lint` | 检查 schema 与函数告警 |
-| `npm run gen:types:web` | 生成类型并复制到 `sitedemo-web/src/types/database.ts` |
+| `npm run gen:types:web` | 生成类型并复制到兄弟目录 `../sitedemo-web/src/types/database.ts`（两个仓库并排 checkout 时可用） |
 
 ## 部署到 Supabase Cloud
 

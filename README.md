@@ -19,6 +19,13 @@ sitedemo-supabase/
 └─ package.json                                     # db:* / gen:types 脚本
 ```
 
+## 设计文档
+
+* [docs/deploy.md](docs/deploy.md) —— 部署到 Supabase Cloud 的完整步骤
+* [docs/environments.md](docs/environments.md) —— 开发 / 生产环境隔离（Cloudflare + Supabase）
+* [docs/ktorpure-parity.md](docs/ktorpure-parity.md) —— 与 ktorpure 后端的接口约定对齐（信封 / 分页 / lookup / CRUD）
+* [examples/envelope_rpc.sql](examples/envelope_rpc.sql) —— 信封方案的参考实现（可直接复制到新项目）
+
 ## 数据模型
 
 ```

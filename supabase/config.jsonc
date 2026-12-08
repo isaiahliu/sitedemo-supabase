@@ -1,4 +1,8 @@
 {
+  // 注意：这个文件描述的是**本地** Supabase 栈（docker compose 起的那套）。
+  // `supabase db push` 不会读它，但 `supabase config push` 会——那会把下面
+  // auth.site_url / additional_redirect_urls 里的 localhost 值写到云端项目，
+  // 结果就是注册确认邮件把用户带回 localhost。要推之前先把地址改成线上域名。
   "$schema": "https://supabase.com/schemas/config/v1.json",
   // For detailed configuration reference documentation, visit:
   // https://supabase.com/docs/guides/local-development/cli/config

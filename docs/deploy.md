@@ -88,7 +88,7 @@ Dashboard → **Authentication**：
 
 | 项 | 建议值 | 说明 |
 | --- | --- | --- |
-| **Site URL** | `https://sitedemo-web.<account>.workers.dev` | 邮件链接的默认跳转目标 |
+| **Site URL** | `https://sitedemo-web.<account>.workers.dev` | 邮件链接的默认跳转目标；不改的话确认链接会指向 `http://localhost:3000` |
 | **Redirect URLs** | 上面同一个域名，外加 `https://sitedemo-web.<account>.workers.dev/orders` | 前端 `signUp` 里的 `emailRedirectTo` 必须命中白名单，否则被回退到 Site URL |
 | **Email → Confirm email** | 演示期可关闭；上线建议开启 | 关闭后注册即登录；开启后需要点击确认邮件 |
 | **Email SMTP** | 配自建 SMTP（Resend/SendGrid/SES…） | 内置邮件服务有严格速率限制，只适合测试 |
@@ -185,7 +185,8 @@ npx supabase migration repair --remote --status applied <version>   # 仅标记�
 | 前端报 `Invalid API key` | 用了 secret/service_role key，或 URL 与 key 不属于同一项目 |
 | 登录 200 但列表空 | RLS 正常：只看得到 `created_by = auth.uid()` 的行；换 demo 账号或把 role 改成 manager |
 | `new row violates row-level security policy` | 前端伪造了 `created_by`，或从非草稿状态写明细 |
-| 确认邮件点开回落到首页 | `Redirect URLs` 没加 `.../orders` |
+| 确认邮件点开后跳到 **localhost** | Supabase 的 **Site URL 还是默认的 `http://localhost:3000`**：GoTrue 只在 `redirect_to` 命中白名单时才用它，否则回落到 Site URL。改成线上域名并加上 `.../orders` 后**重新发一封**，旧邮件里的链接不会变 |
+| 想改 Auth 配置却不敢动 Dashboard | 本地 `supabase/config.jsonc` 只作用于本地栈；但 `supabase config push` 会把它推到云端（本项目文件里写的是 localhost），推之前务必改掉站点地址 |
 | Auth 报 `email rate limit exceeded` | 内置 SMTP 限额，配自建 SMTP |
 | 某些受管环境里 CLI 报 `PermissionDenied: telemetry.json` | 把 `$env:USERPROFILE` 指到可写目录，或在普通终端里运行 |
 

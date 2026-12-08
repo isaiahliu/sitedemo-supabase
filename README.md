@@ -103,25 +103,41 @@ npm run gen:types:web
 | --- | --- |
 | `npm run db:start` / `db:stop` | 启停本地栈 |
 | `npm run db:reset` | 重建本地库并跑 migrations + seed |
-| `npm run db:diff -- my_change` | 生成增量迁移 |
-| `npm run db:lint` | 检查 schema 与函数告警 |
-| `npm run gen:types:web` | 生成类型并复制到兄弟目录 `../sitedemo-web/src/types/database.ts`（两个仓库并排 checkout 时可用） |
+| `npm run db:push` | 把迁移推到云端（= `supabase db push --remote`） |
+| `npm run db:migrations` | 对比本地迁移文件与云端历史（`--remote`） |
+| `npm run db:diff -- my_change` | 生成本地增量迁移 |
+| `npm run db:lint` | 检查本地 schema 与函数告警 |
+| `npm run gen:types` | 从**本地**库生成类型到 `types/database.ts` |
+| `npm run gen:types:remote` | 从**云端**库生成类型 |
+| `npm run gen:types:web` | 生成（本地）并复制到兄弟目录 `../sitedemo-web/src/types/database.ts` |
 
 ## 部署到 Supabase Cloud
 
+完整步骤（建项目、校验 SQL、迁移冲突、Auth 配置、上线自检、限额与备份）见
+**[docs/deploy.md](docs/deploy.md)**。最小流程：
+
 ```bash
 npx supabase login
-npx supabase link --project-ref <your-project-ref>
-npx supabase db push          # 只推 migrations，不执行 seed
+npx supabase link --project-ref <project-ref>
+
+npx supabase db push --remote --dry-run   # 先干跑，只打印将要执行的迁移
+npx supabase db push --remote             # 只推 migrations，不执行 seed
+npx supabase migration list --remote      # 核对本地文件与云端历史
 ```
 
-然后在 Dashboard 里做三件事：
+> **CLI v3 起 `db push` / `gen types` 默认指向本地**，操作云端必须显式加 `--remote`。
+> v2 时代的教程里 `supabase db push` 直接打生产，现在照抄只会打本地库（没装 Docker 会直接报错）。
+> 也不要加 `--include-seed`：那会把 demo 账号和示例采购单写进生产。
 
-1. **Auth → Providers → Email**：演示阶段可以关掉 *Confirm email*，注册后立刻能登录；
-   生产环境建议保留，并把 *Site URL* / *Redirect URLs* 配成 Cloudflare Pages 的域名。
-2. **Auth → URL Configuration**：`Site URL = https://<your-app>.pages.dev`，
-   `Redirect URLs` 加上 `https://<your-app>.pages.dev/orders`。
-3. **Settings → API**：把 `Project URL` 与 `anon`/`publishable` key 填到 Cloudflare Pages 的环境变量。
+之后在 Dashboard 做三件事：
+
+1. **Authentication → URL Configuration**：Site URL 填前端地址
+   （Workers 项目是 `https://sitedemo-web.<account>.workers.dev`，Pages 是 `.pages.dev`），
+   Redirect URLs 再加上同一个域名下的 `/orders`。
+2. **Authentication → Sign In / Providers → Email**：演示期可以关 *Confirm email*，
+   上线建议开启，并配置自建 SMTP（内置邮件服务有速率限制）。
+3. **Project Settings → API**：把 Project URL 与 publishable/anon key 填进前端**构建期**变量
+   （Workers Builds → Settings → Build → Variables and Secrets）。
 
 ## 安全清单
 

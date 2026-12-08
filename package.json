@@ -8,11 +8,14 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:push": "supabase db push",
+    "db:push": "supabase db push --remote",
+    "db:push:dry": "supabase db push --remote --dry-run",
+    "db:migrations": "supabase migration list --remote",
     "db:diff": "supabase db diff -f",
     "db:lint": "supabase db lint --level warning",
     "test:db": "node tests/db.test.mjs",
-    "gen:types": "supabase gen types typescript --local --schema public > types/database.ts",
+    "gen:types": "supabase gen types typescript --schema public > types/database.ts",
+    "gen:types:remote": "supabase gen types typescript --remote --schema public > types/database.ts",
     "gen:types:web": "npm run gen:types && node scripts/sync-types.mjs"
   },
   "devDependencies": {
